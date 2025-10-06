@@ -1,0 +1,132 @@
+"""
+User role enum
+"""
+enum Role {
+    DOCTOR
+    NURSE
+    PATIENT
+}
+
+"""
+Consultation status enum
+"""
+enum ConsultationStatus {
+    SCHEDULED
+    COMPLETED
+    CANCELLED
+    RESCHEDULED
+}
+
+"""
+User type
+"""
+type User {
+    id: ID!
+    username: String!
+    email: String!
+    firstName: String!
+    lastName: String!
+    role: Role!
+    createdAt: String!
+    updatedAt: String!
+}
+
+"""
+Patient type
+"""
+type Patient {
+    id: ID!
+    user: User!
+    dateOfBirth: String!
+    phoneNumber: String!
+    address: String!
+    medicalRecordNumber: String!
+    consultations: [Consultation!]
+    createdAt: String!
+    updatedAt: String!
+}
+
+"""
+Consultation type
+"""
+type Consultation {
+    id: ID!
+    patient: Patient!
+    doctor: User!
+    scheduledDate: String!
+    endDate: String!
+    status: ConsultationStatus!
+    notes: String
+    reason: String!
+    createdBy: User!
+    updatedBy: User
+    createdAt: String!
+    updatedAt: String!
+}
+
+"""
+Input for creating a new consultation
+"""
+input CreateConsultationInput {
+    patientId: ID!
+    doctorId: ID!
+    scheduledDate: String!
+    endDate: String!
+    reason: String!
+    notes: String
+}
+
+"""
+Input for updating an existing consultation
+"""
+input UpdateConsultationInput {
+    id: ID!
+    doctorId: ID
+    scheduledDate: String
+    endDate: String
+    status: ConsultationStatus
+    reason: String
+    notes: String
+}
+
+"""
+Response for consultation mutations
+"""
+type ConsultationResponse {
+    consultation: Consultation
+    errors: [String!]
+}
+
+"""
+Query type
+"""
+type Query {
+    # Get all consultations for a patient
+    consultationsByPatient(patientId: ID!): [Consultation!]!
+    
+    # Get future consultations for a patient
+    futureConsultationsByPatient(patientId: ID!): [Consultation!]!
+    
+    # Get a specific consultation by ID
+    consultation(id: ID!): Consultation
+    
+    # Get all patients (for doctors and nurses)
+    patients: [Patient!]!
+    
+    # Get a specific patient by ID
+    patient(id: ID!): Patient
+    
+    # Get current authenticated user
+    me: User!
+}
+
+"""
+Mutation type
+"""
+type Mutation {
+    # Create a new consultation (for doctors and nurses)
+    createConsultation(input: CreateConsultationInput!): ConsultationResponse!
+    
+    # Update an existing consultation (for doctors)
+    updateConsultation(input: UpdateConsultationInput!): ConsultationResponse!
+}

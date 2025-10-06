@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="04" author="pablo">
+        <!-- Insert a doctor user -->
+        <insert tableName="users">
+            <column name="id" value="a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890"/>
+            <column name="username" value="doctor"/>
+            <!-- Password: doctor123 (BCrypt encoded) -->
+            <column name="password" value="$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG3YB1tlRy.fqvM/BG"/>
+            <column name="email" value="doctor@hospital.com"/>
+            <column name="first_name" value="John"/>
+            <column name="last_name" value="Smith"/>
+            <column name="role" value="DOCTOR"/>
+            <column name="created_at" valueDate="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueDate="CURRENT_TIMESTAMP"/>
+        </insert>
+
+        <!-- Insert a nurse user -->
+        <insert tableName="users">
+            <column name="id" value="b2c3d4e5-f6a7-8901-b2c3-d4e5f6a78901"/>
+            <column name="username" value="nurse"/>
+            <!-- Password: nurse123 (BCrypt encoded) -->
+            <column name="password" value="$2a$10$EpRnTzVlqHNP0.fUbXUwSOyuiXe/QLSUG6xNekdHgTGmrpHEfIoxm"/>
+            <column name="email" value="nurse@hospital.com"/>
+            <column name="first_name" value="Jane"/>
+            <column name="last_name" value="Doe"/>
+            <column name="role" value="NURSE"/>
+            <column name="created_at" valueDate="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueDate="CURRENT_TIMESTAMP"/>
+        </insert>
+
+        <!-- Insert a patient user -->
+        <insert tableName="users">
+            <column name="id" value="c3d4e5f6-a7b8-9012-c3d4-e5f6a7b89012"/>
+            <column name="username" value="patient"/>
+            <!-- Password: patient123 (BCrypt encoded) -->
+            <column name="password" value="$2a$10$bWtSjUhwgggtxrnJ7k85JOcEdUEIfzE5p8xFuGsKxgkne/FunaG.O"/>
+            <column name="email" value="patient@example.com"/>
+            <column name="first_name" value="Robert"/>
+            <column name="last_name" value="Johnson"/>
+            <column name="role" value="PATIENT"/>
+            <column name="created_at" valueDate="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueDate="CURRENT_TIMESTAMP"/>
+        </insert>
+
+        <!-- Insert patient details for the patient user -->
+        <insert tableName="patients">
+            <column name="id" value="d4e5f6a7-b8c9-0123-d4e5-f6a7b8c90123"/>
+            <column name="user_id" value="c3d4e5f6-a7b8-9012-c3d4-e5f6a7b89012"/>
+            <column name="date_of_birth" value="1985-06-15"/>
+            <column name="phone_number" value="+1-555-123-4567"/>
+            <column name="address" value="123 Main St, Anytown, USA"/>
+            <column name="medical_record_number" value="MRN12345"/>
+            <column name="created_at" valueDate="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" valueDate="CURRENT_TIMESTAMP"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

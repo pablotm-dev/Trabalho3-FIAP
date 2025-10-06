@@ -1,0 +1,837 @@
+{
+	"info": {
+		"_postman_id": "f8a7b6c5-d4e3-2f1g-h0i9-j8k7l6m5n4o3",
+		"name": "Sistema Hospitalar API",
+		"description": "Coleção para testar a API do Sistema de Agendamento e Notificação Hospitalar",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1 - Autenticação",
+			"item": [
+				{
+					"name": "Login como Médico",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Autenticação bem-sucedida\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"data\");",
+									"    pm.collectionVariables.set(\"current_role\", \"MÉDICO\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "doctor123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "doctor",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  me {\n    id\n    username\n    email\n    firstName\n    lastName\n    role\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Autentica como usuário médico e verifica as informações do usuário atual."
+					},
+					"response": []
+				},
+				{
+					"name": "Login como Enfermeiro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Autenticação bem-sucedida\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"data\");",
+									"    pm.collectionVariables.set(\"current_role\", \"ENFERMEIRO\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "nurse123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "nurse",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  me {\n    id\n    username\n    email\n    firstName\n    lastName\n    role\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Autentica como usuário enfermeiro e verifica as informações do usuário atual."
+					},
+					"response": []
+				},
+				{
+					"name": "Login como Paciente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Autenticação bem-sucedida\", function () {",
+									"    pm.expect(pm.response.text()).to.include(\"data\");",
+									"    pm.collectionVariables.set(\"current_role\", \"PACIENTE\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "patient123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "patient",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  me {\n    id\n    username\n    email\n    firstName\n    lastName\n    role\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Autentica como usuário paciente e verifica as informações do usuário atual."
+					},
+					"response": []
+				}
+			],
+			"description": "Requisições para autenticação com diferentes perfis de usuário"
+		},
+		{
+			"name": "2 - Consultas de Usuário",
+			"item": [
+				{
+					"name": "Obter Usuário Atual",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Resposta contém dados do usuário\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.data.me).to.have.property('id');",
+									"    pm.expect(jsonData.data.me).to.have.property('username');",
+									"    pm.expect(jsonData.data.me).to.have.property('email');",
+									"    pm.expect(jsonData.data.me).to.have.property('firstName');",
+									"    pm.expect(jsonData.data.me).to.have.property('lastName');",
+									"    pm.expect(jsonData.data.me).to.have.property('role');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  me {\n    id\n    username\n    email\n    firstName\n    lastName\n    role\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém informações sobre o usuário atualmente autenticado"
+					},
+					"response": []
+				}
+			],
+			"description": "Consultas relacionadas a usuários do sistema"
+		},
+		{
+			"name": "3 - Consultas de Pacientes",
+			"item": [
+				{
+					"name": "Listar Todos os Pacientes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"    pm.test(\"Pacientes não podem acessar lista de todos os pacientes\", function () {",
+									"        pm.expect(jsonData.errors).to.exist;",
+									"    });",
+									"} else {",
+									"    pm.test(\"Resposta contém lista de pacientes\", function () {",
+									"        pm.expect(jsonData.data.patients).to.be.an('array');",
+									"        if (jsonData.data.patients.length > 0) {",
+									"            pm.collectionVariables.set(\"patient_id\", jsonData.data.patients[0].id);",
+									"        }",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  patients {\n    id\n    dateOfBirth\n    phoneNumber\n    address\n    medicalRecordNumber\n    user {\n      firstName\n      lastName\n      email\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém uma lista de todos os pacientes (acessível apenas para médicos e enfermeiros)"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Paciente por ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"    // Se o paciente tentar acessar outro paciente que não seja ele mesmo",
+									"    if (pm.collectionVariables.get(\"patient_id\") !== pm.collectionVariables.get(\"own_patient_id\")) {",
+									"        pm.test(\"Pacientes só podem acessar seus próprios dados\", function () {",
+									"            pm.expect(jsonData.errors).to.exist;",
+									"        });",
+									"    } else {",
+									"        pm.test(\"Paciente pode acessar seus próprios dados\", function () {",
+									"            pm.expect(jsonData.data.patient).to.exist;",
+									"        });",
+									"    }",
+									"} else {",
+									"    pm.test(\"Resposta contém dados do paciente\", function () {",
+									"        pm.expect(jsonData.data.patient).to.exist;",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  patient(id: \"{{patient_id}}\") {\n    id\n    dateOfBirth\n    phoneNumber\n    address\n    medicalRecordNumber\n    user {\n      firstName\n      lastName\n      email\n    }\n    consultations {\n      id\n      scheduledDate\n      status\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém detalhes de um paciente específico por ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Consultas relacionadas a pacientes"
+		},
+		{
+			"name": "4 - Consultas de Agendamentos",
+			"item": [
+				{
+					"name": "Listar Consultas por Paciente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"    // Se o paciente tentar acessar consultas de outro paciente",
+									"    if (pm.collectionVariables.get(\"patient_id\") !== pm.collectionVariables.get(\"own_patient_id\")) {",
+									"        pm.test(\"Pacientes só podem acessar suas próprias consultas\", function () {",
+									"            pm.expect(jsonData.errors).to.exist;",
+									"        });",
+									"    } else {",
+									"        pm.test(\"Paciente pode acessar suas próprias consultas\", function () {",
+									"            pm.expect(jsonData.data.consultationsByPatient).to.exist;",
+									"        });",
+									"    }",
+									"} else {",
+									"    pm.test(\"Resposta contém lista de consultas\", function () {",
+									"        pm.expect(jsonData.data.consultationsByPatient).to.be.an('array');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  consultationsByPatient(patientId: \"{{patient_id}}\") {\n    id\n    scheduledDate\n    endDate\n    status\n    reason\n    notes\n    doctor {\n      firstName\n      lastName\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém todas as consultas para um paciente específico"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Consultas Futuras por Paciente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"    // Se o paciente tentar acessar consultas de outro paciente",
+									"    if (pm.collectionVariables.get(\"patient_id\") !== pm.collectionVariables.get(\"own_patient_id\")) {",
+									"        pm.test(\"Pacientes só podem acessar suas próprias consultas futuras\", function () {",
+									"            pm.expect(jsonData.errors).to.exist;",
+									"        });",
+									"    } else {",
+									"        pm.test(\"Paciente pode acessar suas próprias consultas futuras\", function () {",
+									"            pm.expect(jsonData.data.futureConsultationsByPatient).to.exist;",
+									"        });",
+									"    }",
+									"} else {",
+									"    pm.test(\"Resposta contém lista de consultas futuras\", function () {",
+									"        pm.expect(jsonData.data.futureConsultationsByPatient).to.be.an('array');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  futureConsultationsByPatient(patientId: \"{{patient_id}}\") {\n    id\n    scheduledDate\n    endDate\n    status\n    reason\n    notes\n    doctor {\n      firstName\n      lastName\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém consultas futuras para um paciente específico"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Consulta por ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (jsonData.data && jsonData.data.consultation) {",
+									"    pm.test(\"Resposta contém detalhes da consulta\", function () {",
+									"        pm.expect(jsonData.data.consultation).to.have.property('id');",
+									"        pm.expect(jsonData.data.consultation).to.have.property('scheduledDate');",
+									"        pm.expect(jsonData.data.consultation).to.have.property('status');",
+									"    });",
+									"} else if (jsonData.errors) {",
+									"    // Se for paciente tentando acessar consulta de outro paciente",
+									"    if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"        pm.test(\"Pacientes só podem acessar suas próprias consultas\", function () {",
+									"            pm.expect(jsonData.errors).to.exist;",
+									"        });",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query {\n  consultation(id: \"{{consultation_id}}\") {\n    id\n    scheduledDate\n    endDate\n    status\n    reason\n    notes\n    doctor {\n      firstName\n      lastName\n    }\n    patient {\n      id\n      user {\n        firstName\n        lastName\n      }\n    }\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Obtém detalhes de uma consulta específica por ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Consultas relacionadas a agendamentos de consultas"
+		},
+		{
+			"name": "5 - Operações de Agendamento",
+			"item": [
+				{
+					"name": "Criar Nova Consulta",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"PACIENTE\") {",
+									"    pm.test(\"Pacientes não podem criar consultas\", function () {",
+									"        pm.expect(jsonData.errors).to.exist;",
+									"    });",
+									"} else {",
+									"    pm.test(\"Consulta criada com sucesso\", function () {",
+									"        pm.expect(jsonData.data.createConsultation.consultation).to.exist;",
+									"        pm.expect(jsonData.data.createConsultation.errors).to.be.null;",
+									"        ",
+									"        // Salvar o ID da consulta criada para uso posterior",
+									"        if (jsonData.data.createConsultation.consultation) {",
+									"            pm.collectionVariables.set(\"consultation_id\", jsonData.data.createConsultation.consultation.id);",
+									"        }",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation {\n  createConsultation(input: {\n    patientId: \"{{patient_id}}\"\n    doctorId: \"{{doctor_id}}\"\n    scheduledDate: \"{{$isoTimestamp}}\"\n    endDate: \"{{$isoTimestamp(60*30*1000)}}\"\n    reason: \"Consulta de rotina\"\n    notes: \"Agendado via API\"\n  }) {\n    consultation {\n      id\n      scheduledDate\n      endDate\n      status\n      reason\n      notes\n    }\n    errors\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Cria uma nova consulta (acessível apenas para médicos e enfermeiros)"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Consulta",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"",
+									"if (pm.collectionVariables.get(\"current_role\") === \"MÉDICO\") {",
+									"    pm.test(\"Médicos podem atualizar consultas\", function () {",
+									"        pm.expect(jsonData.data.updateConsultation.consultation).to.exist;",
+									"        pm.expect(jsonData.data.updateConsultation.errors).to.be.null;",
+									"    });",
+									"} else {",
+									"    pm.test(\"Apenas médicos podem atualizar consultas\", function () {",
+									"        pm.expect(jsonData.errors).to.exist;",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{password}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{username}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation {\n  updateConsultation(input: {\n    id: \"{{consultation_id}}\"\n    scheduledDate: \"{{$isoTimestamp(24*60*60*1000)}}\"\n    endDate: \"{{$isoTimestamp(24*60*60*1000 + 30*60*1000)}}\"\n    status: RESCHEDULED\n    notes: \"Reagendado a pedido do paciente\"\n  }) {\n    consultation {\n      id\n      scheduledDate\n      endDate\n      status\n      reason\n      notes\n    }\n    errors\n  }\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/graphql",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"graphql"
+							]
+						},
+						"description": "Atualiza uma consulta existente (acessível apenas para médicos)"
+					},
+					"response": []
+				}
+			],
+			"description": "Operações para criar e atualizar agendamentos"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Função para gerar timestamp ISO com offset opcional (em milissegundos)",
+					"pm.variables.set('$isoTimestamp', function(offset) {",
+					"    var date = new Date();",
+					"    if (offset) {",
+					"        date = new Date(date.getTime() + offset);",
+					"    }",
+					"    return date.toISOString().split('.')[0];",
+					"});"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "username",
+			"value": "doctor",
+			"type": "string"
+		},
+		{
+			"key": "password",
+			"value": "doctor123",
+			"type": "string"
+		},
+		{
+			"key": "consultation_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "patient_id",
+			"value": "d4e5f6a7-b8c9-0123-d4e5-f6a7b8c90123",
+			"type": "string"
+		},
+		{
+			"key": "doctor_id",
+			"value": "a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890",
+			"type": "string"
+		},
+		{
+			"key": "current_role",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "own_patient_id",
+			"value": "d4e5f6a7-b8c9-0123-d4e5-f6a7b8c90123",
+			"type": "string"
+		}
+	]
+}
